@@ -1,0 +1,61 @@
+{
+  "databases": {
+    "identified_per_source": {
+      "CENTRAL (database)": 2927,
+      "CINAHL (database)": 1874,
+      "ClinicalTrials.gov (register)": 1088,
+      "Embase (database)": 6447,
+      "ERIC (database)": 644,
+      "ISRCTN (register)": 296,
+      "PsycINFO (database)": 4380,
+      "MEDLINE (database)": 2981,
+      "Scopus (database)": 3508,
+      "supplementary database searches, termination of pregnancy (7 databases)": 1624
+    },
+    "identified_total": 25769,
+    "duplicates_removed": 9709,
+    "records_screened": 16060,
+    "records_excluded": 15680,
+    "reports_sought": 380,
+    "reports_not_retrieved": 1,
+    "reports_not_retrieved_excluded_on_abstract_by_reason": {},
+    "reports_assessed": 379,
+    "reports_excluded_by_reason": {
+      "wrong publication type (E10)": 107,
+      "no eligible outcome (E4)": 65,
+      "wrong intervention (E2)": 29,
+      "wrong study design (E5)": 28,
+      "wrong population (E1)": 24,
+      "wrong comparator (E3)": 1
+    },
+    "reports_excluded_total": 254
+  },
+  "other_methods": {
+    "identified_per_source": {
+      "hand_search": 1,
+      "citation_chasing": 7485
+    },
+    "records_identified": 7486,
+    "duplicates_removed": 58,
+    "records_raw": 7544,
+    "records_screened": 7486,
+    "records_excluded": 7427,
+    "records_pending": 0,
+    "reports_sought": 59,
+    "reports_not_retrieved": 7,
+    "reports_not_retrieved_excluded_on_abstract_by_reason": {},
+    "reports_assessed": 52,
+    "reports_excluded_by_reason": {
+      "wrong study design (E5)": 12,
+      "no eligible outcome (E4)": 8,
+      "wrong population (E1)": 6,
+      "wrong publication type (E10)": 4,
+      "wrong intervention (E2)": 2
+    },
+    "reports_excluded_total": 32
+  },
+  "studies_awaiting_classification": 0,
+  "studies_included": 120,
+  "studies_included_no_usable_data": 17,
+  "reports_included": 145
+}
