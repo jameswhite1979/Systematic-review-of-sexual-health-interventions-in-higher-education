@@ -400,7 +400,7 @@ run_set <- function(set) {
     note = sprintf("not suitable: %d studies (min %d), variance ratio %.1f (min %d)", nst, SET$small_study_k, vr, SET$small_study_vr))
   # funnel plots: sets with a small-study test, and vaccination uptake (figure S10)
   if (isTRUE(res$analyses$small_study$suitable) || set == "OUT3_RCT") {
-    png(file.path(FIG, sprintf("funnel_%s.png", set)), 1600, 1400, res = 200); funnel(m, main = SETS[[set]]); dev.off()
+    png(file.path(FIG, sprintf("funnel_%s.png", set)), 1600, 1400, res = 200); funnel(m, main = SETS[[set]], xlab = if (measure == "RR") "Log risk ratio" else "Standardised mean difference (Hedges' g)", ylab = "Standard error"); dev.off()
   }
 
   # ---- standard forest plot (the publication versions are drawn by figures.py)
@@ -534,7 +534,11 @@ for (s in FIG_ORDER) {
     b <- list(set = s, smd = smd, p = x$QM_p, all = list(type = "all", lab = "All studies", k = nrow(d), est = a$estimate, lo = a$ci_low, hi = a$ci_high), levs = list())
     for (lv in sort(unique(code))) {
       dd <- d[code == lv, ]; k <- nrow(dd)
-      if (k >= 2) { mm <- rma(yi, vi, data = dd, method = "REML", test = "knha"); est <- mm$b[1]; lo <- mm$ci.lb; hi <- mm$ci.ub; i2 <- mm$I2 }
+      # levels are pooled only with at least 3 studies, with the primary model's rule (ad hoc correction when tau2 = 0)
+      if (k >= 3) { mm <- rma(yi, vi, data = dd, method = "REML", test = "knha")
+        if (mm$tau2 < 1e-8) mm <- rma(yi, vi, data = dd, method = "REML", test = "adhoc")
+        est <- mm$b[1]; lo <- mm$ci.lb; hi <- mm$ci.ub; i2 <- mm$I2 }
+      else if (k == 2) { est <- NA; lo <- NA; hi <- NA; i2 <- NA }   # not pooled (fewer than 3 studies)
       else { est <- dd$yi; lo <- dd$yi - 1.96 * sqrt(dd$vi); hi <- dd$yi + 1.96 * sqrt(dd$vi); i2 <- NA }
       b$levs[[length(b$levs) + 1]] <- list(type = "lev", lab = cap1(lv), k = k, est = tr(est), lo = tr(lo), hi = tr(hi))
       level_rows[[length(level_rows) + 1]] <- data.frame(set = s, variable = v, level = lv, k = k, estimate = tr(est),
@@ -560,7 +564,7 @@ axis_for <- function(vals, smd) {
 }
 panel_rows <- function(bl) unlist(lapply(bl, function(b) c("set", "all", rep("lev", length(b$levs)))))
 draw_panel <- function(bl, smd, ytop) {
-  ax <- axis_for(unlist(lapply(bl, function(b) c(b$all$lo, b$all$hi, sapply(b$levs, function(l) c(l$lo, l$hi))))), smd)
+  av <- unlist(lapply(bl, function(b) c(b$all$lo, b$all$hi, sapply(b$levs, function(l) c(l$lo, l$hi))))); ax <- axis_for(av[is.finite(av)], smd)
   rng <- range(ax$tv); px <- function(v) f0 + (pmin(pmax(v, rng[1]), rng[2]) - rng[1]) / diff(rng) * (f1 - f0)
   ff <- if (smd) fs else f2; y <- ytop
   for (b in bl) {
@@ -572,6 +576,7 @@ draw_panel <- function(bl, smd, ytop) {
       } else {
         bold <- it$type == "all"
         text(0.35, yy, it$lab, adj = 0, cex = cx, font = if (bold) 2 else 1); text(xk, yy, it$k, cex = cx, font = if (bold) 2 else 1)
+        if (!bold && is.na(it$est)) { text(xe, yy, sprintf("Not pooled (%d studies)", it$k), adj = 1, cex = cx, font = 3); y <- y - h; next }
         e <- ax$xv(it$est); l <- ax$xv(it$lo); hh <- ax$xv(it$hi); col <- if (bold) "black" else NAVY
         if (bold || it$k >= 2) polygon(c(px(l), px(e), px(hh), px(e)), c(yy, yy + 0.12, yy, yy - 0.12), col = col, border = col)
         else { segments(px(l), yy, px(hh), yy, col = NAVY); rect(px(e) - 0.06, yy - 0.06, px(e) + 0.06, yy + 0.06, col = NAVY, border = NAVY) }

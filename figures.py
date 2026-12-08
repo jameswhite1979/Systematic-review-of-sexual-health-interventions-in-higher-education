@@ -204,9 +204,9 @@ forest_figure([dict(letter="A", title="Condom use (dichotomous measures)", sets=
 # ---------------------------------------------------------------------------------------------
 # Each arrow is one study's result for one outcome: right favours the intervention, left the
 # comparator, double-headed = inconsistent. Length = number allocated (log scale; drawn at 100
-# when not reported). Colour = overall risk of bias. As in the published figure, the two trials
-# whose outcome combined booking an appointment with vaccination (flag "booked") are not drawn;
-# they are counted in the sign test for vaccination (see output/direction_of_effect_summary.csv).
+# when not reported). Colour = overall risk of bias. As in the published figure, results flagged
+# "booked" (the outcome combined booking an appointment with vaccination or testing) are drawn and
+# counted in the sign tests (see output/direction_of_effect_summary.csv).
 OUTCOMES = [("testing", "STI/HIV testing"), ("contraception", "Contraception use"), ("vaccination", "Vaccination uptake"),
             ("condom", "Condom use"), ("sti", "STI incidence"), ("pregnancy", "Unintended pregnancy"),
             ("other", "Other uptake (condoms purchased, pregnancy tests)")]
@@ -215,7 +215,7 @@ RED, AMBER, GREEN = "#C0392B", "#E69F00", "#009E73"
 ROBCOL = {"High": RED, "Critical": RED, "Some concerns": AMBER, "Serious": AMBER, "Low": GREEN, "Moderate": GREEN}
 ROBORD = {"Low": 0, "Moderate": 0, "Some concerns": 1, "Serious": 1, "High": 2, "Critical": 2}
 
-c1 = [r for r in DOE if r["comparison_type"] == "inactive comparator" and r["flag"] != "booked"]
+c1 = [r for r in DOE if r["comparison_type"] == "inactive comparator"]
 plotrows = []
 for o, lab in OUTCOMES:
     rs = [r for r in c1 if r["outcome"] == o and r["direction"] in ("up", "down", "mixed")]

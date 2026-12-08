@@ -11,6 +11,7 @@ Data and code for the systematic review and meta-analysis of interventions to in
 | `data/meta_analysis_data.csv` | Study-level data for every meta-analysis |
 | `data/direction_of_effect_data.csv` | Direction of effect for results not included in a meta-analysis |
 | `data/prisma_counts.json` | Counts for the PRISMA flow diagram |
+| `prompts/` | Example prompts given to the language model agents, one per role |
 
 ## How to reproduce the results
 
@@ -24,9 +25,20 @@ Data and code for the systematic review and meta-analysis of interventions to in
 - `output/results_summary.csv`: one row per analysis set and analysis (primary, sensitivity and time-window analyses)
 - `output/leave_one_out.csv`, `output/subgroup_tests.csv`, `output/subgroup_levels.csv`, `output/absolute_effects.csv`
 - `output/direction_of_effect_summary.csv`: sign tests and Wilson confidence intervals
+- `output/design_interaction.csv`: test for a difference between randomised and non-randomised studies (descriptive)
 - `output/screening_validation.csv`: upper 95% bound on records wrongly excluded at title and abstract screening, and the lower 95% bound on screening sensitivity
 - `output/figures/`: forest, funnel, subgroup and PRISMA figures
 - `output/session_info.txt`: R and package versions
+
+## Changes since the first release (25 November 2026)
+
+These changes were made while finalising the manuscript (8 December 2026).
+
+- **Folder layout.** The data files are now in `data/`, where `analysis.R` and `figures.py` read them. The results written by `analysis.R` and `figures.py` are now included in `output/`.
+- **`data/meta_analysis_data.csv`.** Three columns were added: `country`, `income_group` (for the subgroup analysis by World Bank income group) and `objective_measure` (for sensitivity analysis 6). The unadjusted participant numbers (`int_n_unadjusted`, `ctrl_n_unadjusted`, `n_total_unadjusted`) were corrected in 25 rows so that they give the numbers analysed before adjustment for clustering. The vaccination denominators for S0059 were corrected from 332 and 332 to 330 and 331.
+- **`analysis.R`.** In the subgroup forest plots, a subgroup level is pooled only when it has at least three studies, using the same rule as the primary model (ad hoc correction of the confidence interval when tau² is zero). Levels with two studies are shown as not pooled. The funnel plots now have axis labels.
+- **`figures.py`.** Figure 4 now draws the results that combine booking an appointment with vaccination or testing (flag `booked`). These results were already counted in the sign tests.
+- **README.** Sections on the prompts and the new data columns were added, and `output/design_interaction.csv` was listed.
 
 ## Methods in brief
 
@@ -43,6 +55,10 @@ Randomised and non-randomised studies were analysed separately. The primary mode
 | `OUT5_RR_RCT`, `OUT5_RR_NRS` | Condom use, dichotomous measures | randomised / non-randomised | RR |
 | `OUT5_SMD_RCT`, `OUT5_SMD_NRS` | Condom use, continuous measures | randomised / non-randomised | SMD |
 | `OTHER_acquired_RCT` | Condoms obtained (bought, requested or taken) | randomised | RR |
+
+## Prompts
+
+The `prompts/` folder holds one prompt for each language model agent role (screening, tie-break, full-text assessment, adjudication, extraction, reconciliation, marking, derivations, risk of bias, GRADE and statistical advice). Each is a prompt as it was sent to the agent, taken from the last task of that role. Material specific to that task is replaced by a placeholder in double braces, such as `{{RECORDS}}` or `{{STUDY_ID}}`. This covers the records screened, the study and record identifiers, extracted rows and the risk-of-bias tool text. Local folder paths are shortened to `<review folder>`, `<staging folder>` and `<workflow folder>`. Everything else, including the frozen eligibility rules, extraction form and analysis plan, is verbatim.
 
 ## Data dictionary
 
@@ -72,10 +88,12 @@ One row per study comparison and data version. The rows with `data_version = pri
 | `rob_overall` | Overall risk of bias for the outcome (RoB 2 for randomised trials, ROBINS-I V2 for non-randomised studies) |
 | `active_comparator` | `yes` for attention or active comparators (excluded in sensitivity 7) |
 | `internal_inconsistency` | `yes` for studies with internal inconsistencies affecting the data (excluded in sensitivity 8) |
-| `intervention_type`, `population_group`, `delivery_method` | Prespecified subgroup codes |
+| `intervention_type`, `population_group`, `delivery_method`, `income_group` | Prespecified subgroup codes. `income_group` is the World Bank group of `country` in the years of the study (`high income` or `low and middle income`). Two studies that did not state a country (S0014, S0094) are placed by the authors' affiliations |
+| `country` | Country where the study was done |
+| `objective_measure` | `yes` when the result was measured objectively (records, returned kits or observed purchases), used in sensitivity 6 |
 | `intervention_category`, `onsite_provision`, `study_type` | Post hoc subgroup codes. `study_type` is `programme or service evaluation` or `research experiment` (amendment 10) |
 | `figure_type` | Intervention type label shown in figures 2 and 3 |
-| `int_n_unadjusted`, `ctrl_n_unadjusted`, `n_total_unadjusted` | Participants analysed before any adjustment for clustering (shown in figures 2 and 3) |
+| `int_n_unadjusted`, `ctrl_n_unadjusted`, `n_total_unadjusted` | Participants analysed before any adjustment for clustering (shown in figures 2 and 3): the n entering the last design-effect step for that arm, summed over the components of combined arms. Totals are whole numbers. Arm values for Ferrer 2011 are not, because 160 retained participants were split in proportion to the randomised arms. These are analysed numbers, not numbers allocated (see the study characteristics table in the supplement). Summed over rows with `data_version` = primary and `inclusion` = primary they give the participant totals in the summary of findings table |
 | `ctrl_risk_baseline` | Control-arm risk used for absolute effects. S0008 shares one control arm between two comparisons, so its unsplit risk (44/72) is entered once |
 | `source_int`, `source_ctrl` | Source of each value in the review database: X = extracted result row, D = derived value, with report and page |
 
@@ -92,7 +110,7 @@ One row per study and outcome for results not included in a meta-analysis.
 | `outcome` | `testing`, `contraception`, `vaccination`, `condom`, `sti`, `pregnancy`, `other`, `acceptability` or `harms` |
 | `direction` | `up` (favours the intervention, or the first-named arm), `down` (favours the comparator), `mixed` (fewer than 70% of the study's results point the same way), `unclear`, `nodata` or `zero` (no events in either arm) |
 | `rob_overall` | Overall risk of bias for the outcome |
-| `flag` | `booked`: outcome combines booking an appointment with vaccination (counted in the sign test, not drawn in figure 4). `unpooled`: shown unpooled in figure 2. `lifetime`: outcome is ever having had an STI. `scale`: see `basis` |
+| `flag` | `booked`: outcome combines booking an appointment with vaccination or testing (counted in the sign test and drawn in figure 4). `unpooled`: shown unpooled in figure 2. `lifetime`: outcome is ever having had an STI. `scale`: see `basis` |
 | `basis` | Result rows and values on which the direction was coded |
 
 ### `data/prisma_counts.json`

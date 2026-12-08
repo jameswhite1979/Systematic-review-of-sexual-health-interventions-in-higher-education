@@ -1,0 +1,71 @@
+"set","subgroup","k","levels","QM","p_difference","skipped"
+"OUT1_used_RCT","intervention_type",7,"behavioural/educational = 4; digital = 2; incentive = 1",0.377052555765873,0.707917133373474,NA
+"OUT1_used_RCT","population_group",7,"general student sample = 6; women only = 1",2.27529596286618,0.191820590165193,NA
+"OUT1_used_RCT","delivery_method",7,"face to face = 2; remote = 5",3.05386301223614,0.140970241321519,NA
+"OUT1_used_RCT","income",7,"high income = 5; low and middle income = 2",1.73903920893443,0.244429725998621,NA
+"OUT1_used_RCT","posthoc_intervention_category",7,"brief information/motivation = 1; digital/remote = 5; other = 1",1.47012588482318,0.332176979413183,NA
+"OUT1_used_RCT","posthoc_onsite_provision",7,"no provision = 6; provision = 1",0.00679922333763008,0.937482227604763,NA
+"OUT1_used_RCT","posthoc_study_type",7,"programme or service evaluation = 2; research experiment = 5",0.162651282738507,0.703395036708701,NA
+"OUT1_used_NRS","intervention_type",4,"behavioural/educational = 3; digital = 1",0.414123673013816,0.585823674078726,NA
+"OUT1_used_NRS","population_group",4,"general student sample = 3; women only = 1",0.414123673013816,0.585823674078726,NA
+"OUT1_used_NRS","delivery_method",4,"face to face = 2; remote = 2",0.143083602658395,0.741610193567244,NA
+"OUT1_used_NRS","income",4,"high income = 1; low and middle income = 3",43.686941346691,0.0221330280028444,NA
+"OUT1_used_NRS","posthoc_intervention_category",4,"digital/remote = 2; skills-based group = 2",0.143083602658394,0.741610193567245,NA
+"OUT1_used_NRS","posthoc_onsite_provision",NA,NA,NA,NA,"k = 4, < 2 categories or uncoded studies"
+"OUT1_used_NRS","posthoc_study_type",4,"programme or service evaluation = 1; research experiment = 3",1.18421867262018,0.390161961390055,NA
+"OUT2_used_RCT","intervention_type",4,"behavioural/educational = 3; digital = 1",0.0533384261935681,0.838827912360681,NA
+"OUT2_used_RCT","population_group",4,"general student sample = 2; women only = 2",5.54036824232428,0.142818009703936,NA
+"OUT2_used_RCT","delivery_method",4,"face to face = 1; mixed = 1; remote = 2",1.66444782622959,0.480630626609157,NA
+"OUT2_used_RCT","income",4,"high income = 2; low and middle income = 2",0.162671711954803,0.725741106963968,NA
+"OUT2_used_RCT","posthoc_intervention_category",4,"brief information/motivation = 1; digital/remote = 2; other = 1",1.66444782622959,0.480630626609157,NA
+"OUT2_used_RCT","posthoc_onsite_provision",4,"no provision = 2; provision = 2",0.162671711954803,0.725741106963968,NA
+"OUT2_used_RCT","posthoc_study_type",4,"programme or service evaluation = 2; research experiment = 2",0.162671711954802,0.725741106963968,NA
+"OUT2_used_NRS","intervention_type",NA,NA,NA,NA,"k = 5, < 2 categories or uncoded studies"
+"OUT2_used_NRS","population_group",5,"general student sample = 4; women only = 1",5.59689812132873,0.0988811881804852,NA
+"OUT2_used_NRS","delivery_method",5,"face to face = 4; remote = 1",0.553720001050033,0.510785462287981,NA
+"OUT2_used_NRS","income",5,"high income = 3; low and middle income = 2",0.71394852616009,0.460194534224266,NA
+"OUT2_used_NRS","posthoc_intervention_category",5,"digital/remote = 1; other = 1; skills-based group = 3",4.42660732910035,0.184277199243341,NA
+"OUT2_used_NRS","posthoc_onsite_provision",NA,NA,NA,NA,"k = 5, < 2 categories or uncoded studies"
+"OUT2_used_NRS","posthoc_study_type",5,"programme or service evaluation = 3; research experiment = 2",4.22133106387919,0.132180461733377,NA
+"OUT3_RCT","intervention_type",9,"behavioural/educational = 8; digital = 1",0.354599359137344,0.570263875409193,NA
+"OUT3_RCT","population_group",9,"general student sample = 3; women only = 6",2.02058112143199,0.198164285544189,NA
+"OUT3_RCT","delivery_method",9,"face to face = 2; onsite not face to face = 2; remote = 5",0.407793508431271,0.682250637734114,NA
+"OUT3_RCT","income",9,"high income = 6; low and middle income = 3",0.0199221737371396,0.891730701103843,NA
+"OUT3_RCT","posthoc_intervention_category",9,"brief information/motivation = 5; digital/remote = 4",2.14275828626186,0.186652730311807,NA
+"OUT3_RCT","posthoc_onsite_provision",NA,NA,NA,NA,"k = 9, < 2 categories or uncoded studies"
+"OUT3_RCT","posthoc_study_type",9,"programme or service evaluation = 3; research experiment = 6",1.22379615620014,0.30518026946497,NA
+"OUT5_RR_RCT","intervention_type",15,"behavioural/educational = 12; digital = 1; mixed = 2",1.29150528880175,0.310459055177612,NA
+"OUT5_RR_RCT","population_group",15,"general student sample = 12; women only = 3",1.97411278040256,0.183455393321672,NA
+"OUT5_RR_RCT","delivery_method",15,"face to face = 9; mixed = 2; onsite not face to face = 1; remote = 3",2.66062170930558,0.0999688906470262,NA
+"OUT5_RR_RCT","income",15,"high income = 11; low and middle income = 4",0.36364114892259,0.556865546476116,NA
+"OUT5_RR_RCT","posthoc_intervention_category",15,"brief information/motivation = 7; digital/remote = 3; other = 1; skills-based group = 4",1.4544175642719,0.280267963328303,NA
+"OUT5_RR_RCT","posthoc_onsite_provision",15,"no provision = 10; provision = 5",0.08600105503223,0.773952969323094,NA
+"OUT5_RR_RCT","posthoc_study_type",15,"programme or service evaluation = 5; research experiment = 10",1.08266949302726,0.317066838180604,NA
+"OUT5_SMD_RCT","intervention_type",15,"behavioural/educational = 13; digital = 2",0.341155668887968,0.569160074913294,NA
+"OUT5_SMD_RCT","population_group",15,"general student sample = 12; women only = 3",0.590557753144829,0.455937772418107,NA
+"OUT5_SMD_RCT","delivery_method",15,"face to face = 7; onsite not face to face = 3; remote = 5",1.78837788788881,0.209038081911316,NA
+"OUT5_SMD_RCT","income",15,"high income = 12; low and middle income = 3",2.45791074745938,0.140944717764497,NA
+"OUT5_SMD_RCT","posthoc_intervention_category",15,"brief information/motivation = 4; digital/remote = 5; other = 2; skills-based group = 4",1.05149878303586,0.408517979502219,NA
+"OUT5_SMD_RCT","posthoc_onsite_provision",15,"no provision = 12; provision = 3",0.0128954739690545,0.911322977869421,NA
+"OUT5_SMD_RCT","posthoc_study_type",NA,NA,NA,NA,"k = 15, < 2 categories or uncoded studies"
+"OUT5_RR_NRS","intervention_type",NA,NA,NA,NA,"k = 4, < 2 categories or uncoded studies"
+"OUT5_RR_NRS","population_group",NA,NA,NA,NA,"k = 4, < 2 categories or uncoded studies"
+"OUT5_RR_NRS","delivery_method",4,"face to face = 3; remote = 1",0.0946780365167084,0.787398667654254,NA
+"OUT5_RR_NRS","income",4,"high income = 2; low and middle income = 2",0.274577673246107,0.652558073602989,NA
+"OUT5_RR_NRS","posthoc_intervention_category",4,"digital/remote = 1; skills-based group = 3",0.0946780365167046,0.787398667654258,NA
+"OUT5_RR_NRS","posthoc_onsite_provision",NA,NA,NA,NA,"k = 4, < 2 categories or uncoded studies"
+"OUT5_RR_NRS","posthoc_study_type",4,"programme or service evaluation = 3; research experiment = 1",0.0946780365167084,0.787398667654254,NA
+"OUT5_SMD_NRS","intervention_type",NA,NA,NA,NA,"k = 5, < 2 categories or uncoded studies"
+"OUT5_SMD_NRS","population_group",5,"general student sample = 4; women only = 1",0.0214136914947591,0.892937607105525,NA
+"OUT5_SMD_NRS","delivery_method",5,"face to face = 4; onsite not face to face = 1",0.0419536442775428,0.850817746094847,NA
+"OUT5_SMD_NRS","income",5,"high income = 4; low and middle income = 1",9.03141214176728,0.0574291887728606,NA
+"OUT5_SMD_NRS","posthoc_intervention_category",5,"brief information/motivation = 1; other = 3; skills-based group = 1",3.01104790773382,0.249311407642843,NA
+"OUT5_SMD_NRS","posthoc_onsite_provision",NA,NA,NA,NA,"k = 5, < 2 categories or uncoded studies"
+"OUT5_SMD_NRS","posthoc_study_type",5,"programme or service evaluation = 3; research experiment = 2",0.409301726342781,0.56783036117191,NA
+"OTHER_acquired_RCT","intervention_type",NA,NA,NA,NA,"k = 4, < 2 categories or uncoded studies"
+"OTHER_acquired_RCT","population_group",4,"general student sample = 3; women only = 1",0.601376735009394,0.519191999595368,NA
+"OTHER_acquired_RCT","delivery_method",NA,NA,NA,NA,"k = 4, < 2 categories or uncoded studies"
+"OTHER_acquired_RCT","income",NA,NA,NA,NA,"k = 4, < 2 categories or uncoded studies"
+"OTHER_acquired_RCT","posthoc_intervention_category",4,"brief information/motivation = 3; other = 1",1.32531298457187,0.368689572998168,NA
+"OTHER_acquired_RCT","posthoc_onsite_provision",4,"no provision = 3; provision = 1",0.601376735009394,0.519191999595368,NA
+"OTHER_acquired_RCT","posthoc_study_type",NA,NA,NA,NA,"k = 4, < 2 categories or uncoded studies"
